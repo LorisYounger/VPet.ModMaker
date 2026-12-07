@@ -11,7 +11,7 @@ namespace VPet.ModMaker.Models;
 /// <summary>
 /// 点击文本模型
 /// </summary>
-[MapTarget(typeof(ClickText))]
+[MapTarget(typeof(ClickText), typeof(ClickTextModelToClickTextMapConfig))]
 [MapTarget(typeof(ClickTextModel))]
 public sealed partial class ClickTextModel : ObservableModelBase, IDisposable
 {
@@ -131,7 +131,7 @@ public sealed partial class ClickTextModel : ObservableModelBase, IDisposable
     /// 行动状态
     /// </summary>
     [ObservableProperty]
-    [MapProperty(typeof(ClickText), nameof(ClickText.State))]
+    [MapProperty(typeof(ClickText), Ignore = true)]
     public VPet_Simulator.Core.Main.WorkingState WorkingState { get; set; }
 
     /// <summary>
@@ -326,6 +326,72 @@ public sealed partial class ClickTextModel : ObservableModelBase, IDisposable
     public void Dispose()
     {
         I18nObserver?.Dispose();
+    }
+}
+
+/// <summary>
+/// 点击文本模型映射配置
+/// <para>兼容不同版本 VPet 中 <see cref="ClickText.State"/> 为非空或可空 <see cref="VPet_Simulator.Core.Main.WorkingState"/> 的差异</para>
+/// </summary>
+public sealed class ClickTextModelToClickTextMapConfig : MapperConfigBase<ClickTextModel, ClickText>
+{
+    private static readonly Func<ClickText, VPet_Simulator.Core.Main.WorkingState> _getState;
+    private static readonly Action<ClickText, VPet_Simulator.Core.Main.WorkingState> _setState;
+
+    static ClickTextModelToClickTextMapConfig()
+    {
+        var stateProperty = typeof(ClickText).GetProperty(nameof(ClickText.State));
+        if (stateProperty?.PropertyType == typeof(VPet_Simulator.Core.Main.WorkingState?))
+        {
+            var getter = stateProperty.GetMethod?.CreateDelegate<
+                Func<ClickText, VPet_Simulator.Core.Main.WorkingState?>
+            >();
+            var setter = stateProperty.SetMethod?.CreateDelegate<
+                Action<ClickText, VPet_Simulator.Core.Main.WorkingState?>
+            >();
+            _getState =
+                getter is not null
+                    ? target => getter(target) ?? VPet_Simulator.Core.Main.WorkingState.Nomal
+                    : static _ => VPet_Simulator.Core.Main.WorkingState.Nomal;
+            _setState =
+                setter is not null
+                    ? (target, value) => setter(target, value)
+                    : static (_, _) => { };
+        }
+        else if (stateProperty?.PropertyType == typeof(VPet_Simulator.Core.Main.WorkingState))
+        {
+            var getter = stateProperty.GetMethod?.CreateDelegate<
+                Func<ClickText, VPet_Simulator.Core.Main.WorkingState>
+            >();
+            var setter = stateProperty.SetMethod?.CreateDelegate<
+                Action<ClickText, VPet_Simulator.Core.Main.WorkingState>
+            >();
+            _getState = getter ?? (static _ => VPet_Simulator.Core.Main.WorkingState.Nomal);
+            _setState = setter ?? (static (_, _) => { });
+        }
+        else
+        {
+            _getState = target =>
+                stateProperty?.GetValue(target) is VPet_Simulator.Core.Main.WorkingState state
+                    ? state
+                    : VPet_Simulator.Core.Main.WorkingState.Nomal;
+            _setState = (target, value) => stateProperty?.SetValue(target, value);
+        }
+    }
+
+    public ClickTextModelToClickTextMapConfig(ClickTextModel source, ClickText target)
+        : base(source, target) { }
+
+    [MapToConfigAction(MapConfigActionMode.End)]
+    public void MapToEnd()
+    {
+        _setState(Target, Source.WorkingState);
+    }
+
+    [MapFromConfigAction(MapConfigActionMode.End)]
+    public void MapFromEnd()
+    {
+        Source.WorkingState = _getState(Target);
     }
 }
 
