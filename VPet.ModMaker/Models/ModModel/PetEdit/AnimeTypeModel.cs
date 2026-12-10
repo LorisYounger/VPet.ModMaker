@@ -27,9 +27,11 @@ public sealed partial class AnimeTypeModel : ObservableModelBase, IAnimeModel
     public AnimeTypeModel(AnimeTypeModel model)
         : this()
     {
-        ID = model.ID;
-        Name = model.Name;
+        // GraphType 的默认值是 Common。必须先赋值，再写 Name，
+        // 否则 OnNameChanged 会把显示 ID 算成 Common_名称。
         GraphType = model.GraphType;
+        Name = model.Name;
+        UpdateID();
         foreach (var anime in model.HappyAnimes)
             HappyAnimes.Add(anime.Clone());
         foreach (var anime in model.NomalAnimes)
@@ -110,10 +112,7 @@ public sealed partial class AnimeTypeModel : ObservableModelBase, IAnimeModel
 
     partial void OnNameChanged(string oldValue, string newValue)
     {
-        if (GraphType.IsNamedGraph())
-            ID = $"{GraphType}_{Name}";
-        else
-            ID = GraphType.ToString();
+        UpdateID();
     }
 
     /// <summary>
@@ -121,6 +120,22 @@ public sealed partial class AnimeTypeModel : ObservableModelBase, IAnimeModel
     /// </summary>
     [ObservableProperty]
     public GraphInfo.GraphType GraphType { get; set; }
+
+    partial void OnGraphTypeChanged(GraphInfo.GraphType oldValue, GraphInfo.GraphType newValue)
+    {
+        UpdateID();
+    }
+
+    /// <summary>
+    /// 按当前动作类型和名称刷新列表显示用的 ID。保存仍使用 GraphType 与 Name。
+    /// </summary>
+    private void UpdateID()
+    {
+        if (GraphType.IsNamedGraph())
+            ID = $"{GraphType}_{Name}";
+        else
+            ID = GraphType.ToString();
+    }
     #endregion
 
     /// <summary>
