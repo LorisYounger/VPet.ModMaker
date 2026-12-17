@@ -29,11 +29,11 @@ PetSearchTarget_PetName#Search_Pet_Name:|
 PetSearchTarget_Description#Search_Pet_Description:|
 PetSearchTarget_Tags#Search_Pet_Tag:|
 (来自本体)#(from ontology):|
-WorkSearchTarget_ID#Search_Job_ID:|
-WorkSearchTarget_Graph#Search_Job_Animation:|
-WorkType_Study#Job_Type_Study:|
-WorkType_Work#Job_Type_Work:|
-WorkType_Play#Job_Type_Play:|
+WorkSearchTarget_ID#Search_Work_ID:|
+WorkSearchTarget_Graph#Search_Work_Animation:|
+WorkType_Study#Work_Type_Study:|
+WorkType_Work#Work_Type_Work:|
+WorkType_Play#Work_Type_Play:|
 AnimatType_A_Start#Animation_Type_A_Start:|
 AnimatType_B_Loop#Animation Type_B_Loop:|
 AnimatType_C_End#Animation Type_C_End:|
@@ -45,8 +45,8 @@ AnimatType_C_End#Animation Type_C_End:|
 设置全部食物为参考价格#Set all food to reference price:|
 将所有食物设置为参考价格,你确定吗?#Are you sure you want to set all food to reference price?:|
 数据错误#Data Error:|
-将为所有工作进行超模修复,你确定吗?#Are you sure you want to perform supermodel repair for all jobs?:|
-修复所有工作超模#Repair all job supermodels:|
+将为所有工作进行超模修复,你确定吗?#Are you sure you want to perform supermodel repair for all Works?:|
+修复所有工作超模#Repair all Work supermodels:|
 ModMakerWindowW_1000#1100:|
 ModMakerWindowH_600#650:|
 ModEditWindowW_1400#1400:|
@@ -107,7 +107,7 @@ ModEditWindowW_900#900:|
 确定删除已选中的 {0} 个低状态文本吗#Are you sure you want to delete the {0} selected low status texts?:|
 确定删除已选中的 {0} 个点击文本吗#Are you sure you want to delete the {0} selected click texts?:|
 确定删除已选中的 {0} 个动画吗#Are you sure you want to delete the {0} selected animations?:|
-确定删除已选中的 {0} 个工作吗#Are you sure you want to delete the {0} selected jobs?:|
+确定删除已选中的 {0} 个工作吗#Are you sure you want to delete the {0} selected Works?:|
 确定删除已选中的 {0} 个食物吗#Are you sure you want to delete the {0} selected foods?:|
 确定删除已选中的 {0} 个选择文本吗#Are you sure you want to delete the {0} selected select texts?:|
 确定删除已选中的 {0} 个移动吗#Are you sure you want to delete the {0} selected moves?:|
@@ -119,7 +119,7 @@ ModEditWindowW_900#900:|
 删除低状态文本#Delete Low Status Text:|
 删除点击文本#Delete Click Text:|
 删除动画#Delete Animation:|
-删除工作#Delete Job:|
+删除工作#Delete Work:|
 删除食物#Delete Food:|
 删除食物定位#Delete Food Location:|
 删除文化#Delete Culture:|
@@ -264,7 +264,7 @@ StrengthType_S#Severe:|
 Themes ({0})#Themes ({0}):|
 ThemeSearchTarget_ID#Search_Theme_ID:|
 ThemeSearchTarget_Name#Search_Theme_Name:|
-Work ({0})#Job ({0}):|
+Work ({0})#Work ({0}):|
 WorkingState_Empty#Empty:|
 WorkingState_Nomal#Normal:|
 WorkingState_Sleep#Sleep:|

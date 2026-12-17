@@ -21,7 +21,7 @@
 状态#Status:|
 饥渴需求#Thirsty:|
 好感需求#Favorable demand:|
-指定工作#Designated Job:|
+指定工作#Designated Work:|
 工作状态#Work Status:|
 时间#Time:|
 好感度范围#Sense of well-being range:|
@@ -37,8 +37,8 @@
 跳转标签#To Tags:|
 名称#Name:|
 选择宠物#Select Pet:|
-工作名称#Job Name:|
-工作类型#Job Type:|
+工作名称#Work Name:|
+工作类型#Work Type:|
 动画名称#Animation Name:|
 是否超模#Supermodel or not:|
 基本倍率#Basic Ratio:|
@@ -121,7 +121,7 @@
 选项名#Option name:|
 显示在选项列表中的名称#Names displayed in the options list:|
 多标签使用逗号分隔#Multiple tabs are separated by commas:|
-编辑工作#Edit job:|
+编辑工作#Edit Work:|
 类型#Type:|
 基础倍率#Base multiplier:|
 花费时间(分钟)#Time spent (minutes):|
